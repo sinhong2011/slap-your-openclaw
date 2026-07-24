@@ -239,7 +239,7 @@ slap-your-laptop [选项] [命令]
 | 参数 | 环境变量 | 默认值 | 说明 |
 |------|---------|-------|------|
 | `--sound <SOUND>` | `SLAP_SOUND` | `pain` | 音效包：`pain`、`sexy`、`halo`、`lizard`、`custom` |
-| `--volume-scaling` | `SLAP_VOLUME_SCALING` | `true` | 根据冲击幅度调整音量 |
+| `--no-volume-scaling` | `SLAP_VOLUME_SCALING=false` | 默认启用缩放 | 使用音频原始音量播放 |
 | `--speed <SPEED>` | `SLAP_SPEED` | `1` | 播放速度比率 |
 | `--custom-path <DIR>` | `SLAP_CUSTOM_PATH` | — | 自定义音频目录（需配合 `--sound custom`） |
 | `--custom-files <FILES>` | `SLAP_CUSTOM_FILES` | — | 逗号分隔的 MP3 文件路径（需配合 `--sound custom`） |
@@ -394,6 +394,12 @@ sudo ./target/release/slap-your-laptop --cooldown 3000  # 3 秒冷却时间
 sudo ./target/release/slap-your-laptop --sound sexy          # 俏皮递进音效
 sudo ./target/release/slap-your-laptop --sound halo          # 光环武器音效
 sudo ./target/release/slap-your-laptop --sound custom --custom-path ~/my-sounds/  # 你自己的 MP3
+```
+
+**想使用固定音量？**（关闭基于冲击幅度的音量缩放）
+
+```bash
+sudo ./target/release/slap-your-laptop --no-volume-scaling
 ```
 
 ## 测试

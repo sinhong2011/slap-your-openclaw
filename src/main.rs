@@ -15,6 +15,7 @@ use shared::{DetectorConfig, SharedState};
 #[tokio::main]
 async fn main() {
     let cli = Cli::parse();
+    let volume_scaling = cli.volume_scaling_enabled();
 
     // --list-audio: print pack contents and exit (before root check since it doesn't need sensor)
     if let Some(ref _pack_name) = cli.list_audio {
@@ -83,7 +84,7 @@ async fn main() {
             cli.min_slap_amp,
             cli.min_shake_amp,
             cli.sound,
-            cli.volume_scaling,
+            volume_scaling,
             cli.speed,
         );
     }
@@ -97,7 +98,7 @@ async fn main() {
     // Start audio thread (unless disabled)
     let audio_tx = if !cli.no_audio {
         let tx = crate::audio::spawn_audio_thread(
-            cli.volume_scaling,
+            volume_scaling,
             cli.speed,
             cli.cooldown_ms,
             cli.custom_path.clone(),
@@ -130,7 +131,7 @@ async fn main() {
             min_level: cli.min_level,
             min_slap_amp: cli.min_slap_amp,
             min_shake_amp: cli.min_shake_amp,
-            volume_scaling: cli.volume_scaling,
+            volume_scaling,
             speed_ratio: cli.speed,
             sound_pack_id: pack_id,
             custom_path: cli.custom_path.clone(),

@@ -31,6 +31,10 @@ pub struct Cli {
     #[arg(long, env = "SLAP_VOLUME_SCALING", default_value_t = true)]
     pub volume_scaling: bool,
 
+    /// Disable volume scaling and play sounds at their original volume
+    #[arg(long, conflicts_with = "volume_scaling")]
+    pub no_volume_scaling: bool,
+
     /// Playback speed ratio (1.0 = normal)
     #[arg(long, env = "SLAP_SPEED", default_value_t = 1.0)]
     pub speed: f64,
@@ -65,6 +69,11 @@ pub enum Command {
 }
 
 impl Cli {
+    /// Resolve whether impact-based volume scaling is enabled.
+    pub fn volume_scaling_enabled(&self) -> bool {
+        self.volume_scaling && !self.no_volume_scaling
+    }
+
     /// Resolve the sound pack ID from CLI args
     pub fn sound_pack_id(&self) -> Result<SoundPackId, String> {
         SoundPackId::from_str(&self.sound).ok_or_else(|| {
@@ -99,9 +108,26 @@ mod tests {
         assert!((cli.min_slap_amp - 0.010).abs() < f64::EPSILON);
         assert!((cli.min_shake_amp - 0.030).abs() < f64::EPSILON);
         assert_eq!(cli.sound, "pain");
-        assert!(cli.volume_scaling);
+        assert!(cli.volume_scaling_enabled());
+        assert!(!cli.no_volume_scaling);
         assert!((cli.speed - 1.0).abs() < f64::EPSILON);
         assert!(!cli.no_audio);
+    }
+
+    #[test]
+    fn test_no_volume_scaling() {
+        let cli = Cli::try_parse_from(["slap-your-laptop", "--no-volume-scaling"]).unwrap();
+        assert!(!cli.volume_scaling_enabled());
+    }
+
+    #[test]
+    fn test_volume_scaling_flags_conflict() {
+        let result = Cli::try_parse_from([
+            "slap-your-laptop",
+            "--volume-scaling",
+            "--no-volume-scaling",
+        ]);
+        assert!(result.is_err());
     }
 
     #[test]

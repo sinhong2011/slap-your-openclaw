@@ -240,7 +240,7 @@ Commands: `standalone` (default), `mcp`
 | Flag | Env Var | Default | Description |
 |------|---------|---------|-------------|
 | `--sound <SOUND>` | `SLAP_SOUND` | `pain` | Sound pack: `pain`, `sexy`, `halo`, `lizard`, `custom` |
-| `--volume-scaling` | `SLAP_VOLUME_SCALING` | `true` | Scale volume by impact amplitude |
+| `--no-volume-scaling` | `SLAP_VOLUME_SCALING=false` | scaling enabled | Play sounds at their original volume |
 | `--speed <SPEED>` | `SLAP_SPEED` | `1` | Playback speed ratio |
 | `--custom-path <DIR>` | `SLAP_CUSTOM_PATH` | — | Custom audio directory (requires `--sound custom`) |
 | `--custom-files <FILES>` | `SLAP_CUSTOM_FILES` | — | Comma-separated MP3 paths (requires `--sound custom`) |
@@ -395,6 +395,12 @@ sudo ./target/release/slap-your-laptop --cooldown 3000  # 3 second cooldown
 sudo ./target/release/slap-your-laptop --sound sexy          # playful escalation sounds
 sudo ./target/release/slap-your-laptop --sound halo          # Halo weapon sounds
 sudo ./target/release/slap-your-laptop --sound custom --custom-path ~/my-sounds/  # your own MP3s
+```
+
+**Prefer fixed volume?** (disable impact-based volume scaling)
+
+```bash
+sudo ./target/release/slap-your-laptop --no-volume-scaling
 ```
 
 ## Usage
