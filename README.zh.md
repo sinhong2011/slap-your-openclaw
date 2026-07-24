@@ -5,6 +5,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Apple%20Silicon-black.svg)](https://support.apple.com/en-us/116943)
+[![Crates.io](https://img.shields.io/crates/v/slap-your-laptop.svg)](https://crates.io/crates/slap-your-laptop)
+[![Crates.io Downloads](https://img.shields.io/crates/d/slap-your-laptop.svg)](https://crates.io/crates/slap-your-laptop)
 
 > 拍拍你的笔记本，你的 AI 助手会（嘴上 + 音效）拍回来。
 
@@ -146,7 +148,15 @@ slap-your-laptop: *播放"嗷！"音效* + {"senderId":"slap","text":"SLAP #5 CH
 
 ## 快速开始
 
-### 1. 构建
+### 1. 安装
+
+从 [crates.io](https://crates.io/crates/slap-your-laptop) 安装最新版本：
+
+```bash
+cargo install slap-your-laptop
+```
+
+或者从源码构建：
 
 ```bash
 git clone https://github.com/Galileo01/slap-your-laptop
@@ -154,13 +164,15 @@ cd slap-your-laptop
 cargo build --release
 ```
 
-### 2. 本地测试
+### 2. 运行
 
 ```bash
-sudo ./target/release/slap-your-laptop standalone
+sudo slap-your-laptop standalone
 ```
 
 你会看到暖机进度条，然后进入布防阶段。当 `detector: ready` 出现时，就可以拍你的笔记本，听到音效反馈，并看到事件输出到终端。
+
+如果选择从源码构建，请改用 `sudo ./target/release/slap-your-laptop standalone`。
 
 ```
 warmup: [#########################] 0.0s remaining
@@ -174,10 +186,12 @@ detector: [#########################] ready
 ### 3. MCP 服务器模式
 
 ```bash
-sudo ./target/release/slap-your-laptop mcp
+sudo slap-your-laptop mcp
 ```
 
 以 stdio MCP 服务器启动，AI 代理可以通过标准 MCP 协议调用 `slap_status`、`slap_wait_for_event` 等工具来实时监控拍打事件。
+
+如果选择从源码构建，请使用 `sudo ./target/release/slap-your-laptop mcp`。
 
 ## 严重等级
 

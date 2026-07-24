@@ -5,6 +5,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange.svg)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Apple%20Silicon-black.svg)](https://support.apple.com/en-us/116943)
+[![Crates.io](https://img.shields.io/crates/v/slap-your-laptop.svg)](https://crates.io/crates/slap-your-laptop)
+[![Crates.io Downloads](https://img.shields.io/crates/d/slap-your-laptop.svg)](https://crates.io/crates/slap-your-laptop)
 
 > Slap your MacBook. Your AI agent slaps back (verbally and audibly).
 
@@ -126,7 +128,15 @@ Your MacBook already judges you silently. Now it can scream about it.
 
 ## Quick Start
 
-### 1. Build
+### 1. Install
+
+Install the latest release from [crates.io](https://crates.io/crates/slap-your-laptop):
+
+```bash
+cargo install slap-your-laptop
+```
+
+Or build it from source:
 
 ```bash
 git clone https://github.com/Galileo01/slap-your-laptop
@@ -134,13 +144,15 @@ cd slap-your-laptop
 cargo build --release
 ```
 
-### 2. Test Locally
+### 2. Run
 
 ```bash
-sudo ./target/release/slap-your-laptop standalone
+sudo slap-your-laptop standalone
 ```
 
 You'll see a warmup progress bar, then an arming phase. Once `detector: ready` appears — slap your laptop, hear the sound feedback, and watch events print to stdout.
+
+If you built from source instead, run `sudo ./target/release/slap-your-laptop standalone`.
 
 ```
 warmup: [#########################] 0.0s remaining
@@ -154,10 +166,12 @@ If you see nothing: slap harder. This isn't a touchscreen. If you hear nothing: 
 ### 3. MCP Server Mode
 
 ```bash
-sudo ./target/release/slap-your-laptop mcp
+sudo slap-your-laptop mcp
 ```
 
 Starts a stdio MCP server. AI agents can call `slap_status`, `slap_wait_for_event`, and other tools via the standard MCP protocol to monitor slap events in real time.
+
+If you built from source, use `sudo ./target/release/slap-your-laptop mcp`.
 
 ## Modes
 

@@ -3,6 +3,7 @@ name = "slap-your-laptop"
 version = "0.1.3"
 edition = "2021"
 description = "slap-your-laptop - Detect MacBook slaps and shakes via built-in accelerometer"
+repository = "https://github.com/Galileo01/slap-your-laptop"
 license = "MIT"
 
 [[bin]]
